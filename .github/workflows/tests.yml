@@ -1,0 +1,45 @@
+name: Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The coverage block reads include/exclude from the gate's business
+      # scope; the tests hold it to that list (node --test, no runner).
+      - name: Tests
+        run: pnpm test
+
+      # The fixture is a consumer. It resolves this package by the specifier a
+      # real project writes and asserts the formatter, one rule and the import
+      # order arrive — because a baseline that fails to arrive is silent.
+      - name: Baseline Fixtures
+        run: pnpm check:fixtures
+        env:
+          BIOME: ./node_modules/.bin/biome
