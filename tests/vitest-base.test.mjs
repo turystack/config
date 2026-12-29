@@ -117,7 +117,7 @@ describe('coverage', () => {
 			statements: 85,
 		})
 		assert.equal(block.reportsDirectory, 'coverage-integration')
-		assert.equal(block.provider, 'v8')
+		assert.equal(block.provider, 'custom')
 	})
 
 	it('refuses a list of its own: that is the second list', () => {

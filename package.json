@@ -27,7 +27,8 @@
 		"biome.json",
 		"tsconfig.base.json",
 		"vitest.base.d.ts",
-		"vitest.base.js"
+		"vitest.base.js",
+		"vitest.coverage.js"
 	],
 	"repository": {
 		"type": "git",
@@ -41,6 +42,8 @@
 		"@turystack/proof-mode-gates": "^3.3.0"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.2.2"
+		"@biomejs/biome": "2.2.2",
+		"@vitest/coverage-v8": "4.1.12",
+		"vitest": "4.1.12"
 	}
 }

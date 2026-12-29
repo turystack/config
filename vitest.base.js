@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs'
 import { basename, dirname, relative, resolve, sep } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import { coverageScopeIn } from '@turystack/proof-mode-gates/coverage-scope'
 
@@ -13,6 +14,10 @@ import { coverageScopeIn } from '@turystack/proof-mode-gates/coverage-scope'
  */
 
 export const FLOOR = 85
+
+const COVERAGE_PROVIDER = fileURLToPath(
+	new URL('./vitest.coverage.js', import.meta.url),
+)
 
 /** The file that makes a directory the root of a Turystack monorepo. */
 const WORKSPACE_MARKER = 'pnpm-workspace.yaml'
@@ -93,7 +98,10 @@ export function coverage({ cwd, exclude, include, ...overrides } = {}) {
 		// remains looks healthy.
 		include: scope.include,
 		exclude: scope.exclude,
-		provider: 'v8',
+		// Vitest's v8 provider, less the conditions the compiler writes for a
+		// decorated class (`vitest.coverage.js`).
+		customProviderModule: COVERAGE_PROVIDER,
+		provider: 'custom',
 		reporter: ['text', 'json-summary', 'json'],
 		thresholds: {
 			branches: FLOOR,

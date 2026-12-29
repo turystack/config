@@ -92,6 +92,12 @@ coverage({ reportsDirectory: 'coverage' })
 // 85% per file — branches, functions, lines, statements
 ```
 
+The provider is Vitest's v8 (`@vitest/coverage-v8`, the project's own), less the
+conditions the compiler writes for a decorated class: with
+`emitDecoratorMetadata`, each injected class becomes
+`typeof X === "undefined" ? Object : X`, a branch nobody wrote and no test can
+take.
+
 `coverage()` takes `include` and `exclude` from one place: the business scope
 of `@turystack/proof-mode-gates` (`coverageScopeOf`, from
 `@turystack/proof-mode-gates/business-scope`), the same list
